@@ -129,7 +129,7 @@ dialog [hidden]{display:none!important}
   </div>
 </header>
 <main>
-  <div class="meals" id="meals">عشاء الأسبوع: <b>بطاطس وسلمون، نودلز، طبخة فاطمة (دجاج)، ناندوز</b> — الأغراض اللي عليها ★ لهالوجبات.</div>
+  <div class="meals" id="meals">عشاء الأسبوع: <b>ناندوز، رز مقلي، طبخة فاطمة، سلمون</b> — الأغراض اللي عليها ★ لهالوجبات.</div>
   <div id="list"></div>
   <button type="button" class="addsec" id="addSecBtn">+ قسم جديد</button>
   <div class="finish">✔ خلصت القائمة كلها</div>
@@ -170,32 +170,42 @@ dialog [hidden]{display:none!important}
 <script>
 /* ---------- base list ---------- */
 let BASE_DATA = [
-  {k:"veg", t:"🥬 خضار", items:[
-    {k:"dill", n:"شبت", d:"للسلمون", s:1},
-    {k:"parsley", n:"بقدونس"},
-    {k:"broccoli", n:"بروكلي"},
-    {k:"mushroom", n:"فطر"},
-    {k:"cabbage", n:"ملفوف"},
-    {k:"corn", n:"ذرة حلوة"}
-  ]},
   {k:"meat", t:"🍗 دجاج", items:[
-    {k:"chicken", n:"دجاج أفخاذ وسيقان", d:"لطبخة فاطمة وناندوز", s:1}
+    {k:"chicken", n:"دجاج", d:"لناندوز", s:1},
+    {k:"breast", n:"صدر دجاج", d:"للرز المقلي", s:1},
+    {k:"thighs", n:"أفخاذ دجاج", d:"لطبخة فاطمة", f:"قبلها رقم 4 أو 9؟ إذا كان العدد، تأكدوا", s:1}
   ]},
-  {k:"dairy", t:"🥚 ألبان", items:[
-    {k:"mozz", n:"جبن موزاريلا"},
-    {k:"sour", n:"ساور كريم"},
-    {k:"cream", n:"كريمة طبخ"}
+  {k:"veg", t:"🥬 خضار وفواكه", items:[
+    {k:"garlic", n:"ثوم", d:"لناندوز", s:1},
+    {k:"onion", n:"بصل", d:"لناندوز", s:1},
+    {k:"lemon", n:"ليمون", d:"لناندوز", s:1},
+    {k:"mushroom", n:"فطر", d:"للرز المقلي", s:1},
+    {k:"bell", n:"فلفل رومي", s:1},
+    {k:"grapes", n:"عنب"},
+    {k:"fruits", n:"فواكه ثانية"}
+  ]},
+  {k:"frozen", t:"🧊 مجمدات", items:[
+    {k:"mixveg", n:"خضار مشكلة", d:"للرز المقلي", s:1}
   ]},
   {k:"pantry", t:"🫙 بقالة", items:[
-    {k:"noodles", n:"نودلز", s:1},
-    {k:"stock", n:"مرق دجاج"},
+    {k:"rice", n:"رز", d:"للرز المقلي", s:1},
     {k:"hummus", n:"حمص"},
-    {k:"ricecakes", n:"رايس كيك"},
-    {k:"granola", n:"جرانولا", d:"حبوب مو ألواح"}
+    {k:"nandos", n:"صوص ناندوز", s:1}
+  ]},
+  {k:"dairy", t:"🥛 ألبان ومخبوزات", items:[
+    {k:"milk", n:"حليب"},
+    {k:"sourdough", n:"خبز ساوردو"}
+  ]},
+  {k:"drinks", t:"🥤 مشروبات", items:[
+    {k:"water", n:"ماي"}
+  ]},
+  {k:"care", t:"🧴 عناية وأطفال", items:[
+    {k:"kotex", n:"كوتكس"},
+    {k:"pampers", n:"بامبرز"}
   ]},
   {k:"home", t:"🧽 أغراض البيت", items:[
-    {k:"dettol", n:"ديتول للأرضيات"},
-    {k:"ktissue", n:"مناديل مطبخ", d:"علبة وحدة"}
+    {k:"tissue", n:"علبة كلينكس"},
+    {k:"wipes", n:"مناديل ديتول"}
   ]}
 ];
 
@@ -216,9 +226,9 @@ function resetState(){
 resetState();
 let myName = "";
 try{ myName = localStorage.getItem("jamiya-name") || ""; }catch(e){}
-let TOPIC = "jamiya-22048e44180c034c-w47";
+let TOPIC = "jamiya-22048e44180c034c-w49";
 let BASE = "https://ntfy.sh/" + TOPIC;
-let LOCAL = "jamiya-cache-2026-w47";
+let LOCAL = "jamiya-cache-2026-w49";
 
 /* ---------- list carried in the link (#l=...) by the list builder ---------- */
 function b64urlToBytes(t){ t = t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length % 4) t += "="; return Uint8Array.from(atob(t), c=>c.charCodeAt(0)); }
