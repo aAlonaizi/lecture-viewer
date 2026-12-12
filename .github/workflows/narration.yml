@@ -1,0 +1,23 @@
+# Makes the motion graphic narration MP3s. Separate from the site build: it deploys nothing.
+name: Narration MP3s
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-5lsw8q]
+    paths: [tools/narration/**, .github/workflows/narration.yml]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/narration/make-mp3.mjs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-mp3
+          path: narration-out/
