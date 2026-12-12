@@ -14,6 +14,10 @@ for (let i = 0; i < lines.length; i++) {
   const m = lines[i].match(/^\*\*(\d\d)\.mp3\*\*$/);
   if (m) clips.push({ name: m[1], text: lines[i + 1].trim() });
 }
+// only.txt (optional) lists the clips to remake, e.g. «06 09»; without it every clip is made.
+let only = null;
+try { only = readFileSync('tools/narration/only.txt', 'utf8').split(/\s+/).filter(Boolean); } catch {}
+if (only?.length) clips.splice(0, clips.length, ...clips.filter((c) => only.includes(c.name)));
 if (!clips.length) { console.error('no clips found'); process.exit(1); }
 mkdirSync(out, { recursive: true });
 
