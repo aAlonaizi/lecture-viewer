@@ -1,0 +1,33 @@
+# Makes the motion graphic narration MP3s. Separate from the site build: it deploys nothing.
+name: Narration MP3s
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-5lsw8q]
+    paths: [tools/narration/**, .github/workflows/narration.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/narration/make-mp3.mjs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-mp3
+          path: narration-out/
+      # Also commit the clips to this branch, so the cloud session can fetch them with git
+      # (it cannot reach the artifact storage). This branch never merges.
+      - name: Commit clips to the branch
+        run: |
+          [ -n "$(ls narration-out 2>/dev/null)" ] || exit 0
+          mkdir -p tools/narration/audio && cp narration-out/* tools/narration/audio/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/narration/audio
+          git commit -m "Narration clips from run ${{ github.run_id }}" && git push || true
